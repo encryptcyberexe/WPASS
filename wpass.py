@@ -86,7 +86,7 @@ class WPASS:
         """Select wireless interface"""
         print(f"{Fore.CYAN}[*] Detecting wireless interfaces...{Style.RESET_ALL}")
         try:
-            result = subprocess.run(['iwconfig'], capture_output=True, text=True, stderr=subprocess.STDOUT)
+            result = subprocess.run(['iwconfig'], capture_output=True, text=True)
             interfaces = []
             
             for line in result.stdout.split('\n'):
