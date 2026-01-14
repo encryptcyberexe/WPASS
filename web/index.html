@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Ağına Bağlan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="wifi-icon">
+            <svg viewBox="0 0 24 24" width="80" height="80">
+                <path fill="#4285f4" d="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L3,9C5.5,7.12 8.62,6 12,6C15.38,6 18.5,7.12 21,9L22.8,6.6C19.79,4.34 16.05,3 12,3M12,9C9.3,9 6.81,9.89 4.8,11.4L6.6,13.8C8.1,12.67 9.97,12 12,12C14.03,12 15.9,12.67 17.4,13.8L19.2,11.4C17.19,9.89 14.7,9 12,9Z"/>
+            </svg>
+        </div>
+        
+        <h1>WiFi Ağına Bağlan</h1>
+        <p class="subtitle">Devam etmek için ağ şifrenizi girin</p>
+        
+        <div class="network-info">
+            <div class="network-name" id="ssid-display">Ağ Adı Yükleniyor...</div>
+        </div>
+        
+        <form id="wifi-form" action="submit.php" method="POST">
+            <div class="form-group">
+                <label for="ssid">Ağ Adı (SSID)</label>
+                <input type="text" id="ssid" name="ssid" readonly required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Ağ Şifresi</label>
+                <input type="password" id="password" name="password" placeholder="Şifrenizi girin" required>
+                <span class="toggle-password" onclick="togglePassword()">👁️</span>
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" id="remember" name="remember">
+                    <span>Bu ağı hatırla</span>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn-connect" id="connect-btn">
+                <span class="btn-text">Bağlan</span>
+                <span class="btn-spinner" style="display: none;">
+                    <span class="spinner"></span> Bağlanıyor...
+                </span>
+            </button>
+        </form>
+        
+        <div class="message" id="message" style="display: none;"></div>
+        
+        <div class="footer">
+            <small>Güvenli bağlantı için ağ şifrenizi girin</small>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
